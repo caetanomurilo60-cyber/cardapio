@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Império dos Pastéis | Iporá-GO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#0e0b0b;--vinho:#6e0f14;--ouro:#d4a843;--creme:#f6ecd4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--preto);color:var(--creme);font:16px/1.5 system-ui,sans-serif;padding-bottom:90px}
+header{text-align:center;padding:36px 16px;background:radial-gradient(circle at top,var(--vinho),var(--preto) 75%)}
+h1{font:700 clamp(2rem,8vw,3.5rem)/1.1 Georgia,serif;color:var(--ouro);margin:0 0 8px}
+h2{font-family:Georgia,serif;color:var(--ouro);border-bottom:1px solid #d4a84355;padding-bottom:6px;scroll-margin-top:70px}
+nav{position:sticky;top:0;z-index:5;background:#0e0b0bf2;display:flex;gap:8px;overflow-x:auto;padding:10px;justify-content:safe center}
+nav a{color:var(--creme);text-decoration:none;border:1px solid var(--ouro);border-radius:20px;padding:6px 14px;white-space:nowrap}
+main,footer{max-width:1000px;margin:auto;padding:0 16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,#251819,#150f0f);border:1px solid #d4a84340;border-radius:18px;overflow:hidden;box-shadow:0 10px 0 -4px #3a080b,0 16px 28px #000a;transition:transform .15s;display:flex;flex-direction:column}
+.card:active{transform:scale(.98)}
+@media(hover:hover){.card:hover{transform:translateY(-4px)}}
+.foto{height:130px;background:linear-gradient(135deg,var(--vinho),#2a0b0d);display:grid;place-items:center;font-size:56px}
+.foto img{width:100%;height:100%;object-fit:cover}
+.corpo{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.corpo h3{margin:0}
+.corpo p{margin:0;font-size:.9rem;opacity:.85}
+.preco{color:var(--ouro);font-weight:700;margin-top:auto!important;opacity:1!important}
+button,.btn{background:var(--ouro);color:#1a1000;border:0;border-radius:12px;padding:11px 16px;font:700 1rem system-ui;cursor:pointer;text-decoration:none;display:inline-block}
+button:active{transform:scale(.96)}
+button:disabled{background:#555;color:#ccc;cursor:default}
+.sec{background:transparent;color:var(--creme);border:1px solid var(--ouro)}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #d4a84366;background:#fffaf0;color:#1a1000;font:16px system-ui}
+.aviso{border:1px dashed var(--ouro);border-radius:14px;padding:4px 16px;margin:24px 0}
+#barra{position:fixed;bottom:12px;left:12px;right:12px;max-width:600px;margin:auto;z-index:6;box-shadow:0 8px 24px #000}
+dialog{background:#1a1212;color:var(--creme);border:1px solid var(--ouro);border-radius:18px;width:min(560px,94vw);max-height:90vh;padding:18px}
+dialog::backdrop{background:#000c}
+fieldset{border:1px solid #d4a84344;border-radius:12px;margin:12px 0;padding:10px}
+legend{color:var(--ouro)}
+.op{display:inline-flex;gap:6px;align-items:center;margin:3px;padding:7px 11px;border:1px solid #d4a84355;border-radius:20px}
+.op input{width:auto}
+.linha{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0}
+.item{border-bottom:1px solid #d4a84333;padding:8px 0}
+.item small{display:block;opacity:.8}
+label{display:block;margin:6px 0}
+#painel{display:none;max-width:700px;margin:auto;padding:16px}
+body.admin>:not(#painel):not(script){display:none}
+body.admin #painel{display:block}
+/* estilo 3D */
+body{background:radial-gradient(circle at 50% 0,#241911,#0b0908 900px) #0b0908;color:#f8f5f0;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+header{background:radial-gradient(circle at 50% 0,#f5b8002e,#9e0b0f14 45%,transparent 70%);padding-top:48px}
+h1,h2{font-family:'Cinzel',Georgia,serif;color:#f5b800}
+h1{font-weight:900;background:linear-gradient(#fff3b0,#f5b800 55%,#9e6b00);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.coroa{display:inline-block;font-size:2.6rem;filter:drop-shadow(0 10px 14px #f5b80073);animation:flutua 4s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-8px) rotate(5deg)}}
+button,.btn{background:linear-gradient(#ffe066,#f5b800);color:#1c1200;border-radius:999px;font-family:inherit;box-shadow:0 4px 0 #9e6b00,0 8px 16px #0009}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #9e6b00}
+.sec{background:linear-gradient(#241e1b,#14100e);color:#f8f5f0;border:1px solid #f5b80066;box-shadow:0 4px 0 #070504}
+nav a{background:linear-gradient(#241e1b,#14100e);border-color:#ffffff24;font-weight:700;box-shadow:0 4px 0 #070504}
+nav{padding-bottom:14px}
+.grade{gap:26px}
+.card{background:linear-gradient(165deg,#211b18,#120e0c);border-color:#ffffff1a;border-radius:22px;box-shadow:0 20px 35px #000c,inset 0 1px 1px #ffffff2e}
+.foto{height:185px;background:radial-gradient(circle at 50% 35%,#9e0b0f,#4a0406);border-bottom:1px solid #f5b80033;font-size:80px}
+.foto img{object-fit:contain;padding:10px;filter:drop-shadow(0 14px 12px #000b)}
+.preco{color:#ffe066}
+#barra{border-radius:20px;padding:15px}
+dialog{background:linear-gradient(#211b18,#120e0c);border-radius:24px}
+@media(prefers-reduced-motion:reduce){.coroa{animation:none}.card{transition:none}}
+/* brilho e entrada 3D */
+header button{position:relative;overflow:hidden}
+header button::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:skewX(-25deg);animation:brilho 4s infinite}
+@keyframes brilho{70%{left:-100%}100%{left:160%}}
+.card{background:radial-gradient(#ffffff0a 1px,transparent 0) 0 0/12px 12px,linear-gradient(165deg,#241d19,#100c0a);border-color:#f5b8002e;animation:entra .45s backwards}
+@keyframes entra{from{opacity:0;translate:0 22px;scale:.95}}
+.card:hover{border-color:#f5b8008c}
+.foto{position:relative;overflow:hidden}
+.foto::before{content:'';position:absolute;width:165px;height:165px;border-radius:50%;background:radial-gradient(circle,#ffd7642e,transparent 70%)}
+.foto::after{content:'';position:absolute;bottom:16px;width:135px;height:22px;background:radial-gradient(ellipse,#000e,transparent 72%)}
+.foto>*,.foto{z-index:0}.foto img{position:relative;z-index:1;transition:transform .25s}
+.card:hover .foto img{transform:scale(1.08) rotate(-3deg)}
+#barra{font-weight:800;font-size:1.05rem;box-shadow:0 6px 0 #8c5d00,0 20px 40px #000e,inset 0 2px 2px #fffb}
+@media(prefers-reduced-motion:reduce){header button::after,.card{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="coroa">👑</div>
+<h1>Império dos Pastéis</h1>
+<p>Seu pastel favorito está aqui!<br><small>Iporá – GO</small></p>
+<button onclick="montar('trad',0)">Montar pedido</button>
+</header>
+<nav><a href="#trad">Tradicionais</a><a href="#esp">Especiais</a><a href="#beb">Bebidas</a><a href="#adi">Adicionais</a></nav>
+<main>
+<h2 id="trad">Pastéis Tradicionais</h2><div class="grade" id="gTrad"></div>
+<h2 id="esp">Pastéis Especiais</h2><div class="grade" id="gEsp"></div>
+<div class="aviso"><p><b>Recheios à vontade no balcão:</b> batata palha, milho, salada e farofa de calabresa ou bacon.</p></div>
+<h2 id="beb">Bebidas</h2><div class="grade" id="gBeb"></div>
+<h2 id="adi">Adicionais</h2><div id="info"></div>
+</main>
+<footer><p>WhatsApp: <a class="btn sec" href="https://wa.me/5564999500208">(64) 99950-0208</a></p>
+<p>Instagram: <a style="color:var(--ouro)" href="https://instagram.com/imperiodospasteis.ipora">@imperiodospasteis.ipora</a></p></footer>
+<button id="barra" onclick="abrirCarrinho()"></button>
+<dialog id="dlg"></dialog>
+<div id="painel"></div>
+
+<script type="application/json" id="dados">{
+"entrega":5,"gratis":2,"extra":1,"recheio":3,
+"trad":[{"n":"Carne","m":7,"i":14},{"n":"Frango","m":7,"i":14},{"n":"Costela","m":7,"i":14},{"n":"Carne seca","m":7,"i":14},{"n":"Queijo","m":7,"i":14},{"n":"Nutella","m":7,"i":14}],
+"esp":[
+{"n":"Império Tudo","d":"2 massas. Carne, frango, bacon, calabresa, Catupiry, queijo, gueroba, pequi, azeitona, milho, cheddar e presunto.","m":null,"i":22,"ok":true},
+{"n":"Imperatriz","d":"1 massa. Carne, frango, bacon, calabresa, Catupiry, queijo, gueroba, pequi, azeitona, milho, cheddar e presunto.","m":null,"i":18,"ok":true},
+{"n":"Vegetariano","d":"Catupiry, queijo, gueroba, pequi, azeitona, milho e cheddar.","m":null,"i":14,"ok":true},
+{"n":"Pizza","d":"Presunto, queijo, calabresa e orégano.","m":7,"i":14,"ok":true}],
+"beb":[{"n":"Coca-Cola 2 L","p":16},{"n":"Coca-Cola 1 L","p":11},{"n":"Coca-Cola lata","p":7},{"n":"Coca-Cola KS","p":7},{"n":"Refrigerante lata","p":6},{"n":"Refrigerante 2 L","p":10},{"n":"Refrigerante 1 L","p":8},{"n":"Jarra de suco de laranja 1 L","p":18},{"n":"Copo de suco de laranja 400 ml","p":8},{"n":"Suco 1 L","p":4},{"n":"Suco 1,5 L","p":8},{"n":"Cerveja lata palito","p":10},{"n":"Cerveja lata","p":5},{"n":"Heineken long neck","p":6},{"n":"Heineken long neck pequena","p":10},{"n":"Água com gás","p":8},{"n":"Água sem gás","p":5}]
+}</script>
+<script>
+const ORIGEM='<!doctype html>\n'+document.documentElement.outerHTML;
+const D=JSON.parse(document.getElementById('dados').textContent);
+const SALG=['Bacon','Calabresa','Catupiry','Queijo','Gueroba','Pequi','Azeitona','Milho','Cheddar','Presunto'];
+const DOCE=['Banana','Morango','Canela'];
+const RECH=['Carne','Frango','Carne seca','Costela'];
+const $=s=>document.querySelector(s);
+const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let carrinho=[];
+// Preços de especiais: inteiro só vende depois de confirmado. Metade informada já vende.
+const preco=(c,p,t)=>{if(c=='beb')return p.p>0?p.p:null;if(c=='esp'&&t=='i'&&!p.ok)return null;return p[t]>0?p[t]:null};
+const ativo=(c,p)=>c=='beb'?preco(c,p)!=null:preco(c,p,'m')!=null||preco(c,p,'i')!=null;
+
+function cards(){
+  for(const [c,el,ic] of [['trad','#gTrad','🥟'],['esp','#gEsp','👑'],['beb','#gBeb','🥤']]){
+    $(el).innerHTML=D[c].map((p,k)=>{
+      const txt=c=='beb'?(preco(c,p)?R(preco(c,p)):'Preço em breve'):
+        ['m','i'].filter(t=>c=='trad'||p[t]!=null||t=='i').map(t=>(t=='m'?'Metade ':'Inteiro ')+(preco(c,p,t)?R(preco(c,p,t)):'a confirmar')).join(' · ');
+      return `<article class="card"><div class="foto">${p.foto?`<img src="${p.foto}" alt="${esc(p.n)}">`:ic}</div><div class="corpo"><h3>${esc(p.n)}</h3>${p.d?`<p>${p.d}</p>`:''}<p class="preco">${txt}</p><button onclick="${c=='beb'?`addBeb(${k})`:`montar('${c}',${k})`}">Adicionar</button></div></article>`}).join('');
+  }
+  $('#info').innerHTML=`<p><b>Salgados:</b> ${SALG.join(', ')}.<br><b>Doces:</b> ${DOCE.join(', ')}.</p><p>Nos tradicionais, os ${D.gratis} primeiros adicionais são grátis por pastel. A partir do próximo, ${R(D.extra)} cada.<br>Recheio extra (${RECH.join(', ').toLowerCase()}): ${R(D.recheio)} cada.</p>`;
+}
+
+function abrir(h){const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal()}
+const checks=(nome,l)=>l.map(x=>`<label class="op"><input type="checkbox" name="${nome}" value="${x}">${x}</label>`).join('');
+
+function montar(c,k){
+  const p=D[c][k];
+  abrir(`<form id="f"><h2>Montar pastel</h2>
+  ${c=='trad'?`<label>Sabor<select name="sabor">${D.trad.map((s,j)=>`<option value="${j}" ${j==k?'selected':''}>${esc(s.n)}</option>`).join('')}</select></label>`:`<h3>${esc(p.n)}</h3><p>${p.d}</p>`}
+  <fieldset><legend>Tamanho</legend><div id="tam"></div></fieldset>
+  ${c=='trad'?`<fieldset><legend>Adicionais (${D.gratis} grátis)</legend>${checks('ad',SALG)}<br>${checks('ad',DOCE)}</fieldset><fieldset><legend>Recheio extra (+${R(D.recheio)})</legend>${checks('re',RECH)}</fieldset>`:''}
+  <label>Observações<textarea name="obs" maxlength="200" placeholder="Ex.: sem azeitona"></textarea></label>
+  <div class="linha"><button type="button" class="sec" onclick="dlg.close()">Voltar</button><button id="ok"></button></div></form>`);
+  const f=$('#f');
+  const sel=()=>c=='trad'?D.trad[f.sabor.value]:p;
+  const dados=()=>{const s=sel(),t=f.tam.value,ad=[...f.querySelectorAll('[name=ad]:checked')].map(e=>e.value),re=[...f.querySelectorAll('[name=re]:checked')].map(e=>e.value);
+    const b=preco(c,s,t);return{s,t,ad,re,v:b==null?null:b+Math.max(0,ad.length-D.gratis)*D.extra+re.length*D.recheio}};
+  const tamanhos=()=>{const s=sel();const l=['m','i'].filter(t=>preco(c,s,t)||t=='i'||s[t]!=null);
+    $('#tam').innerHTML=l.map((t,j)=>`<label class="op"><input type="radio" name="tam" value="${t}" ${j==l.length-1?'checked':''}>${t=='m'?'Metade':'Inteiro'} · ${valor(preco(c,s,t))}</label>`).join('')};
+  const atualiza=()=>{const x=dados();$('#ok').textContent='Adicionar · '+(x.v==null?'preço a confirmar':R(x.v))};
+  tamanhos();atualiza();
+  f.onchange=e=>{if(e.target.name=='sabor')tamanhos();atualiza()};
+  f.onsubmit=e=>{e.preventDefault();const x=dados();
+    const det=[];if(x.ad.length)det.push('Adicionais: '+x.ad.join(', '));if(x.re.length)det.push('Recheio extra: '+x.re.join(', '));
+    const obs=f.obs.value.trim();if(obs)det.push('Obs.: '+obs);
+    carrinho.push({nome:`Pastel ${x.s.n} (${x.t=='m'?'metade':'inteiro'})`,det,v:x.v,q:1});$('#dlg').close();barra()};
+}
+function addBeb(k){const p=D.beb[k],i=carrinho.find(x=>x.nome==p.n);i?i.q++:carrinho.push({nome:p.n,det:[],v:preco('beb',p),q:1});barra()}
+
+const valor=v=>v==null?'a confirmar':R(v);
+const pend=()=>carrinho.some(i=>i.v==null);
+const sub=()=>carrinho.reduce((s,i)=>s+i.v*i.q,0);
+function barra(){const n=carrinho.reduce((s,i)=>s+i.q,0);$('#barra').textContent=n?`🛒 Ver pedido (${n}) · ${R(sub())}${pend()?' + a confirmar':''}`:'🛒 Seu pedido está vazio'}
+const cli={nome:'',end:''};
+function qtd(k,d){carrinho[k].q+=d;if(carrinho[k].q<1)carrinho.splice(k,1);barra();abrirCarrinho()}
+function abrirCarrinho(){
+  if(!carrinho.length){abrir('<p>Seu pedido está vazio.</p><button onclick="dlg.close()">Ver cardápio</button>');return}
+  abrir(`<h2>Seu pedido</h2>${carrinho.map((i,k)=>`<div class="item"><b>${esc(i.nome)}</b>${i.det.map(d=>`<small>${esc(d)}</small>`).join('')}<div class="linha"><span><button class="sec" aria-label="Diminuir" onclick="qtd(${k},-1)">−</button> ${i.q} <button class="sec" aria-label="Aumentar" onclick="qtd(${k},1)">+</button></span><b>${valor(i.v==null?null:i.v*i.q)}</b></div></div>`).join('')}
+  <div class="linha">Subtotal<span>${R(sub())}</span></div><div class="linha">Entrega<span>${R(D.entrega)}</span></div><div class="linha"><b>${pend()?'Total parcial':'Total'}</b><b>${R(sub()+D.entrega)}</b></div>${pend()?'<p><small>Há itens com preço a confirmar. A loja informa o total.</small></p>':''}
+  <form onsubmit="enviar(event)"><label>Seu nome<input required value="${esc(cli.nome)}" oninput="cli.nome=this.value"></label><label>Endereço (rua, número, bairro, referência)<textarea required oninput="cli.end=this.value">${esc(cli.end)}</textarea></label>
+  <p><small>O pedido só é confirmado quando a loja responder.</small></p>
+  <div class="linha"><button type="button" class="sec" onclick="dlg.close()">Continuar</button><button>Finalizar pelo WhatsApp</button></div></form>`);
+}
+function enviar(e){
+  e.preventDefault();if(!cli.nome.trim()||!cli.end.trim()){alert('Preencha nome e endereço.');return}
+  const t=['*Pedido - Império dos Pastéis*','',...carrinho.flatMap(i=>[`${i.q}x ${i.nome} - ${valor(i.v==null?null:i.v*i.q)}`,...i.det.map(d=>'   '+d)]),'',`Subtotal: ${R(sub())}`,`Entrega: ${R(D.entrega)}`,`*${pend()?'Total parcial (há itens a confirmar)':'Total'}: ${R(sub()+D.entrega)}*`,'',`Nome: ${cli.nome.trim()}`,`Endereço: ${cli.end.trim()}`,'','Aguardo a confirmação da loja.'].join('\n');
+  location.href='https://wa.me/5564999500208?text='+encodeURIComponent(t);
+}
+
+// PAINEL: abra o site com #painel no final do endereço
+function painel(){
+  const num=(c,k,t,r,v)=>`<label>${r}<input type="number" step="0.01" min="0" value="${v??''}" onchange="edita('${c}',${k},'${t}',this.value)"></label>`;
+  const foto=(c,k)=>`<label>Foto<input type="file" accept="image/*" onchange="subirFoto('${c}',${k},this.files[0])"></label>`;
+  $('#painel').innerHTML=`<h1>Painel</h1><p>Altere, toque em <b>Baixar site atualizado</b> e publique o novo arquivo no lugar do antigo.</p>
+  <label>Taxa de entrega<input type="number" step="0.01" min="0" value="${D.entrega}" onchange="D.entrega=+this.value"></label>
+  ${[['trad','Tradicionais'],['esp','Especiais'],['beb','Bebidas']].map(([c,tit])=>`<h2>${tit}</h2>${D[c].map((p,k)=>`<fieldset><legend>${esc(p.n)}</legend>${c=='beb'?num(c,k,'p','Preço',p.p):num(c,k,'m','Metade',p.m)+num(c,k,'i','Inteiro',p.i)}${c=='esp'?`<label class="op"><input type="checkbox" ${p.ok?'checked':''} onchange="D.esp[${k}].ok=this.checked">Preço do inteiro confirmado</label>`:''}${foto(c,k)}</fieldset>`).join('')}`).join('')}
+  <p><button onclick="baixar()">Baixar site atualizado</button></p>`;
+}
+function edita(c,k,t,v){D[c][k][t]=v===''?null:+v}
+function subirFoto(c,k,arq){if(!arq)return;const img=new Image();img.onload=()=>{const cv=document.createElement('canvas'),e=Math.min(1,600/img.width);cv.width=img.width*e;cv.height=img.height*e;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);D[c][k].foto=cv.toDataURL('image/jpeg',.75);alert('Foto adicionada.')};img.src=URL.createObjectURL(arq)}
+function baixar(){
+  const json=JSON.stringify(D).replace(/</g,'\\u003c');
+  const html=ORIGEM.replace(/(<script type="application\/json" id="dados">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click();
+}
+const dlg=$('#dlg');
+// inclinação 3D dos cards (mouse)
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  addEventListener('pointermove',e=>{document.querySelectorAll('.card').forEach(c=>{if(!c.contains(e.target)){c.style.transform='';return}
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateX(${-y*8}deg) rotateY(${x*8}deg)`})});
+}
+function rota(){const adm=location.hash=='#painel';document.body.classList.toggle('admin',adm);adm?painel():cards()}
+addEventListener('hashchange',rota);rota();barra();
+</script>
+</body>
+</html>
