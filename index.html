@@ -44,7 +44,7 @@ legend{color:var(--ouro)}
 .item small{display:block;opacity:.8}
 label{display:block;margin:6px 0}
 #painel{display:none;max-width:700px;margin:auto;padding:16px}
-body.admin>:not(#painel):not(script){display:none}
+body.admin>:not(#painel):not(#dlg):not(#salvo):not(script){display:none}
 body.admin #painel{display:block}
 /* estilo 3D */
 body{background:radial-gradient(circle at 50% 0,#241911,#0b0908 900px) #0b0908;color:#f8f5f0;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
@@ -80,45 +80,68 @@ header button::after{content:'';position:absolute;top:0;left:-100%;width:60%;hei
 .card:hover .foto img{transform:scale(1.08) rotate(-3deg)}
 #barra{font-weight:800;font-size:1.05rem;box-shadow:0 6px 0 #8c5d00,0 20px 40px #000e,inset 0 2px 2px #fffb}
 @media(prefers-reduced-motion:reduce){header button::after,.card{animation:none}}
+/* loja fechada */
+#fechado{display:none;position:fixed;inset:0;z-index:50;background:#0b0908fa;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:auto}
+body.fechada{overflow:hidden}
+body.fechada #fechado{display:flex}
+#fechado h2{border:0;font-size:1.8rem;margin:10px 0}
+#fechado p{max-width:420px;margin:0 0 24px}
+.discreto{background:none;border:1px solid #ffffff40;color:#b8aea4;box-shadow:none;font-size:.85rem;padding:8px 14px;margin-top:18px}
+/* área do dono */
+#painel{padding-bottom:40px}#painel h1{font-size:1.9rem;text-align:center}#painel h2{font-size:1.25rem;margin:26px 0 10px}
+.caixa{border:1px solid #f5b80033;border-radius:16px;background:linear-gradient(165deg,#211b18,#120e0c);padding:14px 16px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.chips span{display:inline-flex;align-items:center;border:1px solid #f5b80055;border-radius:99px;padding:2px 4px 2px 14px;font-weight:600}
+.chips button{background:none;box-shadow:none;color:#fca5a5;min-width:42px;min-height:42px;padding:0 8px}
+.novoi{display:flex;gap:8px}.novoi input{flex:1;min-width:0}
+.precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 14px;align-items:end}
+.pr{border-bottom:1px solid #ffffff1f;padding:9px 0;margin:0}.pr small{display:block;opacity:.8}.pr img{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none}.pr>span{flex:1;min-width:0}
+#painel textarea,#dlg textarea{min-height:84px}
+.erro{background:#7f1d1d;border-radius:12px;padding:10px 14px;font-weight:700}
+.google{background:#fff;color:#1f1f1f;width:100%;padding:15px;box-shadow:0 4px 0 #999}
+#salvo{position:fixed;left:12px;right:12px;bottom:16px;max-width:460px;margin:auto;z-index:60;background:#15803d;color:#fff;font-weight:800;text-align:center;padding:15px;border-radius:14px}[hidden]{display:none!important}
+.dono{display:inline-block;color:#cbbfb3;font-size:.88rem;text-decoration:none;border:1px solid #ffffff33;border-radius:99px;padding:10px 18px}
 </style>
 </head>
 <body>
 <header>
 <div class="coroa">👑</div>
 <h1>Império dos Pastéis</h1>
-<p>Seu pastel favorito está aqui!<br><small>Iporá – GO</small></p>
-<button onclick="montar('trad',0)">Montar pedido</button>
+<p><span id="tFrase">Seu pastel favorito está aqui!</span><br><small>Iporá – GO</small></p>
+<button onclick="montar('trad',Math.max(0,D.trad.findIndex(p=>!acabou(p.n))))">Montar pedido</button>
 </header>
 <nav><a href="#trad">Tradicionais</a><a href="#esp">Especiais</a><a href="#beb">Bebidas</a><a href="#adi">Adicionais</a></nav>
 <main>
 <h2 id="trad">Pastéis Tradicionais</h2><div class="grade" id="gTrad"></div>
 <h2 id="esp">Pastéis Especiais</h2><div class="grade" id="gEsp"></div>
-<div class="aviso"><p><b>Recheios à vontade no balcão:</b> batata palha, milho, salada e farofa de calabresa ou bacon.</p></div>
+<div class="aviso" id="cBalcao"><p><b>Recheios à vontade no balcão:</b> <span id="tBalcao">batata palha, milho, salada e farofa de calabresa ou bacon.</span></p></div>
 <h2 id="beb">Bebidas</h2><div class="grade" id="gBeb"></div>
 <h2 id="adi">Adicionais</h2><div id="info"></div>
 </main>
-<footer><p>WhatsApp: <a class="btn sec" href="https://wa.me/5564999500208">(64) 99950-0208</a></p>
-<p>Instagram: <a style="color:var(--ouro)" href="https://instagram.com/imperiodospasteis.ipora">@imperiodospasteis.ipora</a></p></footer>
+<footer><p>WhatsApp: <a class="btn sec" id="tZap" href="https://wa.me/5564999500208">(64) 99950-0208</a></p>
+<p>Instagram: <a data-insta style="color:var(--ouro)" href="https://instagram.com/imperiodospasteis.ipora">@imperiodospasteis.ipora</a></p>
+<p style="text-align:center"><a class="dono" href="#editar">🔒 Área do dono</a></p></footer>
+<div id="fechado"><div class="coroa">👑</div><h2>Loja fechada no momento</h2><p id="motivo"></p><a class="btn sec" data-insta href="https://instagram.com/imperiodospasteis.ipora">Ver Instagram</a></div>
 <button id="barra" onclick="abrirCarrinho()"></button>
 <dialog id="dlg"></dialog>
 <div id="painel"></div>
+<div id="salvo" role="status" hidden>✅ Salvo no cardápio</div>
 
 <script type="application/json" id="dados">{
+"loja":{"fechada":false,"folgas":[2]},
 "entrega":5,"gratis":2,"extra":1,"recheio":3,
 "trad":[{"n":"Carne","m":7,"i":14},{"n":"Frango","m":7,"i":14},{"n":"Costela","m":7,"i":14},{"n":"Carne seca","m":7,"i":14},{"n":"Queijo","m":7,"i":14},{"n":"Nutella","m":7,"i":14}],
 "esp":[
-{"n":"Império Tudo","d":"2 massas. Carne, frango, bacon, calabresa, Catupiry, queijo, gueroba, pequi, azeitona, milho, cheddar e presunto.","m":null,"i":22,"ok":true},
-{"n":"Imperatriz","d":"1 massa. Carne, frango, bacon, calabresa, Catupiry, queijo, gueroba, pequi, azeitona, milho, cheddar e presunto.","m":null,"i":18,"ok":true},
+{"n":"Tudo 2 Massas","d":"2 massas. Carne, frango, bacon, calabresa, Catupiry, queijo, gueroba, pequi, azeitona, milho, cheddar e presunto.","m":null,"i":22,"ok":true},
+{"n":"Tudo 1 Massa","d":"1 massa. Carne, frango, bacon, calabresa, Catupiry, queijo, gueroba, pequi, azeitona, milho, cheddar e presunto.","m":null,"i":18,"ok":true},
 {"n":"Vegetariano","d":"Catupiry, queijo, gueroba, pequi, azeitona, milho e cheddar.","m":null,"i":14,"ok":true},
 {"n":"Pizza","d":"Presunto, queijo, calabresa e orégano.","m":7,"i":14,"ok":true}],
 "beb":[{"n":"Coca-Cola 2 L","p":16},{"n":"Coca-Cola 1 L","p":11},{"n":"Coca-Cola lata","p":7},{"n":"Coca-Cola KS","p":7},{"n":"Refrigerante lata","p":6},{"n":"Refrigerante 2 L","p":10},{"n":"Refrigerante 1 L","p":8},{"n":"Jarra de suco de laranja 1 L","p":18},{"n":"Copo de suco de laranja 400 ml","p":8},{"n":"Suco 1 L","p":4},{"n":"Suco 1,5 L","p":8},{"n":"Cerveja lata palito","p":10},{"n":"Cerveja lata","p":5},{"n":"Heineken long neck","p":6},{"n":"Heineken long neck pequena","p":10},{"n":"Água com gás","p":8},{"n":"Água sem gás","p":5}]
 }</script>
 <script>
-const ORIGEM='<!doctype html>\n'+document.documentElement.outerHTML;
 const D=JSON.parse(document.getElementById('dados').textContent);
-const SALG=['Bacon','Calabresa','Catupiry','Queijo','Gueroba','Pequi','Azeitona','Milho','Cheddar','Presunto'];
-const DOCE=['Banana','Morango','Canela'];
-const RECH=['Carne','Frango','Carne seca','Costela'];
+let SALG=['Bacon','Calabresa','Catupiry','Queijo','Gueroba','Pequi','Azeitona','Milho','Cheddar','Presunto'];
+let DOCE=['Banana','Morango','Canela'];
+let RECH=['Carne','Frango','Carne seca','Costela'];
 const $=s=>document.querySelector(s);
 const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -127,25 +150,90 @@ let carrinho=[];
 const preco=(c,p,t)=>{if(c=='beb')return p.p>0?p.p:null;if(c=='esp'&&t=='i'&&!p.ok)return null;return p[t]>0?p[t]:null};
 const ativo=(c,p)=>c=='beb'?preco(c,p)!=null:preco(c,p,'m')!=null||preco(c,p,'i')!=null;
 
+// Loja fechada: dias de folga (0=domingo ... 6=sábado) e fechamento manual
+const DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const hoje=()=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short'}).format(new Date()));
+// Situação ao vivo, definida na tela de Atendimento (Firebase). Sem resposta, vale D.loja.
+let aoVivo=null,esgotados=[];
+// compara nomes sem acento e pontuação, porque os dois sites escrevem alguns de jeito diferente
+const chave=n=>({jarradesucodelaranja1l:'sucodelaranjajarra1l',copodesucodelaranja400ml:'sucodelaranjacopo400ml'})[n=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')]||n;
+const acabou=n=>esgotados.includes(chave(n));
+// Cardápio editado pelo dono no Atendimento (Firebase). Sem resposta, vale o que está neste arquivo.
+const BANCO='https://firestore.googleapis.com/v1/projects/pastelaria-836cc/databases/(default)/documents/',CH='key=AIzaSyCMFxVNJXxE-2j_4dVqjBlON0ynG4zpRF4';
+const valorDe=v=>v==null||'nullValue' in v?null:'integerValue' in v?+v.integerValue:'doubleValue' in v?v.doubleValue:'booleanValue' in v?v.booleanValue:'stringValue' in v?v.stringValue:v.arrayValue?(v.arrayValue.values||[]).map(valorDe):v.mapValue?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,valorDe(x)])):null;
+const nomeNovo=n=>({'Império Tudo':'Tudo 2 Massas','Imperatriz':'Tudo 1 Massa'})[n]||n;
+let versao='',fvAtual=null,fotosN={};
+const fotosArq=Object.fromEntries([...D.trad,...D.esp,...D.beb].map(p=>[p.n,p.foto]));
+// preço mudado pela equipe no Atendimento ou pelo dono: vale o mais recente
+const T={frase:'Seu pastel favorito está aqui!',balcao:'batata palha, milho, salada e farofa de calabresa ou bacon.',zap:'5564999500208',insta:'imperiodospasteis.ipora'};
+function aplicarTextos(t){
+  for(const k in T)if(typeof t?.[k]=='string'&&(t[k]||k=='balcao'))T[k]=t[k];
+  $('#tFrase').textContent=T.frase;$('#tBalcao').textContent=T.balcao;$('#cBalcao').hidden=!T.balcao;
+  const z=T.zap.replace(/^55/,'');$('#tZap').href='https://wa.me/'+T.zap;$('#tZap').textContent=`(${z.slice(0,2)}) ${z.slice(2,-4)}-${z.slice(-4)}`;
+  document.querySelectorAll('[data-insta]').forEach(a=>{a.href='https://instagram.com/'+encodeURIComponent(T.insta);if(!a.classList.contains('btn'))a.textContent='@'+T.insta});
+}
+const precoAtual=(p,pr)=>{const x=(pr?.itens||[]).find(i=>i.n==p.n);return x&&x.em>(p.pe||0)?{...p,p:x.p,m:x.m}:p};
+async function buscarCardapio(){
+  if(editando()||$('#dlg').open)return; // não troca nada enquanto o cliente monta o pastel
+  try{
+    // pastéis vêm do dono; bebidas, do dono ou do Painel do Atendimento
+    const[r,rb,rp]=await Promise.all(['cardapio','bebidas','precos'].map(n=>fetch(BANCO+'config/'+n+'?'+CH,{cache:'no-store'})));
+    const j=r.ok?await r.json():null,jb=rb.ok?await rb.json():null,jp=rp.ok?await rp.json():null;if(!j&&!jb&&!jp)return;
+    const v=(j?.updateTime||'')+'|'+(jb?.updateTime||'')+'|'+(jp?.updateTime||'');if(v==versao)return;
+    const doc=x=>x?valorDe({mapValue:{fields:x.fields}}):{},d=doc(j),beb=doc(jb).lista,pr=doc(jp);if(!d.lista?.length&&!beb&&!jp)return;
+    const fv=(d.fv||0)+'|'+(doc(jb).fv||0);
+    if(fv!==fvAtual){const x=await fetch(BANCO+'fotos?pageSize=200&'+CH,{cache:'no-store'});if(x.ok){fotosN=Object.fromEntries(((await x.json()).documents||[]).map(y=>[/\/beb_[^/]*$/.test(y.name||''),valorDe({mapValue:{fields:y.fields}})]).sort((a,b)=>a[0]-b[0]).map(([,y])=>[nomeNovo(y.n),y.foto]));fvAtual=fv}}
+    if(editando()||$('#dlg').open)return;
+    const antiga=Object.fromEntries([...D.trad,...D.esp,...D.beb].map(p=>[p.n,p])),l=(d.lista||[]).map(p=>precoAtual({...p,n:nomeNovo(p.n)},pr));
+    const base=p=>({n:p.n,d:p.d?esc(p.d):antiga[p.n]?.d&&p.d==null?antiga[p.n].d:'',foto:/^data:image\//.test(fotosN[p.n]||'')?fotosN[p.n]:fotosArq[p.n]});
+    const past=p=>{const si=p.si??/^Tudo [12] Massa/.test(p.n);return{...base(p),si,ok:true,i:p.p,m:si?null:p.m??p.p/2}};
+    if(l.length){D.trad=l.filter(p=>p.c=='Tradicionais').map(past);D.esp=l.filter(p=>!['Tradicionais','Bebidas'].includes(p.c)).map(past)}
+    else for(const p of[...D.trad,...D.esp]){const x=(pr.itens||[]).find(i=>i.n==p.n);if(x)Object.assign(p,{i:x.p,m:x.m,ok:true})}
+    if(beb||l.length)D.beb=(beb||l.filter(p=>p.c=='Bebidas')).map(p=>({...base(p),p:p.p}));
+    if(d.ext){SALG=d.ext.salg||SALG;DOCE=d.ext.doce||DOCE;RECH=d.ext.rech||RECH;D.gratis=d.ext.gratis??D.gratis;D.extra=d.ext.extra??D.extra;D.recheio=d.ext.recheio??D.recheio}
+    if(d.taxa!=null)D.entrega=d.taxa;
+    if(pr.g&&pr.g.em>(d.ge||0)){D.extra=pr.g.extra;D.recheio=pr.g.recheio;D.entrega=pr.g.taxa}
+    aplicarTextos(d.textos);versao=v;cards();
+  }catch(e){}
+}
+async function buscarLoja(){
+  try{
+    const r=await fetch('https://firestore.googleapis.com/v1/projects/pastelaria-836cc/databases/(default)/documents/config/loja?key=AIzaSyCMFxVNJXxE-2j_4dVqjBlON0ynG4zpRF4',{cache:'no-store'});
+    if(!r.ok)return;const c=(await r.json()).fields;
+    aoVivo={fechada:!!c.fechada?.booleanValue,folgas:(c.folgas?.arrayValue?.values||[]).map(v=>+v.integerValue)};
+    const novos=(c.esgotados?.arrayValue?.values||[]).map(v=>chave(v.stringValue||''));
+    if(novos.join()!=esgotados.join()){esgotados=novos;cards()}
+    conferir();
+  }catch(e){}
+}
+function situacao(){
+  const h=hoje(),L=aoVivo||D.loja;
+  if(L.fechada)return 'Não estamos recebendo pedidos agora. Volte mais tarde!';
+  if(!L.folgas.includes(h))return '';
+  let n=1;while(n<7&&L.folgas.includes((h+n)%7))n++;
+  return `Hoje, ${DIAS[h]}, não abrimos. `+(n==7?'Volte em breve!':`Voltamos ${n==1?'amanhã':'no próximo dia de atendimento: '+DIAS[(h+n)%7]}!`);
+}
+function conferir(){const m=editando()?'':situacao();document.body.classList.toggle('fechada',!!m);$('#motivo').textContent=m;if(m&&$('#dlg').open)$('#dlg').close();return !m}
+
 function cards(){
   for(const [c,el,ic] of [['trad','#gTrad','🥟'],['esp','#gEsp','👑'],['beb','#gBeb','🥤']]){
     $(el).innerHTML=D[c].map((p,k)=>{
       const txt=c=='beb'?(preco(c,p)?R(preco(c,p)):'Preço em breve'):
         ['m','i'].filter(t=>c=='trad'||p[t]!=null||t=='i').map(t=>(t=='m'?'Metade ':'Inteiro ')+(preco(c,p,t)?R(preco(c,p,t)):'a confirmar')).join(' · ');
-      return `<article class="card"><div class="foto">${p.foto?`<img src="${p.foto}" alt="${esc(p.n)}">`:ic}</div><div class="corpo"><h3>${esc(p.n)}</h3>${p.d?`<p>${p.d}</p>`:''}<p class="preco">${txt}</p><button onclick="${c=='beb'?`addBeb(${k})`:`montar('${c}',${k})`}">Adicionar</button></div></article>`}).join('');
+      return `<article class="card"><div class="foto">${p.foto?`<img src="${p.foto}" alt="${esc(p.n)}">`:ic}</div><div class="corpo"><h3>${esc(p.n)}</h3>${p.d?`<p>${p.d}</p>`:''}<p class="preco">${txt}</p>${acabou(p.n)?'<button class="sec" disabled>Acabou por hoje</button>':`<button onclick="${c=='beb'?`addBeb(${k})`:`montar('${c}',${k})`}">Adicionar</button>`}</div></article>`}).join('');
   }
-  $('#info').innerHTML=`<p><b>Salgados:</b> ${SALG.join(', ')}.<br><b>Doces:</b> ${DOCE.join(', ')}.</p><p>Nos tradicionais, os ${D.gratis} primeiros adicionais são grátis por pastel. A partir do próximo, ${R(D.extra)} cada.<br>Recheio extra (${RECH.join(', ').toLowerCase()}): ${R(D.recheio)} cada.</p>`;
+  $('#info').innerHTML=`<p><b>Salgados:</b> ${esc(SALG.join(', '))}.<br><b>Doces:</b> ${esc(DOCE.join(', '))}.</p><p>Nos tradicionais, os ${D.gratis} primeiros adicionais são grátis por pastel. A partir do próximo, ${R(D.extra)} cada.<br>Recheio extra (${esc(RECH.join(', ').toLowerCase())}): ${R(D.recheio)} cada.</p>`;
 }
 
 function abrir(h){const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal()}
-const checks=(nome,l)=>l.map(x=>`<label class="op"><input type="checkbox" name="${nome}" value="${x}">${x}</label>`).join('');
+const checks=(nome,l)=>l.map(x=>`<label class="op"><input type="checkbox" name="${nome}" value="${esc(x)}" ${acabou(x)?'disabled':''}>${esc(x)}${acabou(x)?' (acabou)':''}</label>`).join('');
 
 function montar(c,k){
   const p=D[c][k];
   abrir(`<form id="f"><h2>Montar pastel</h2>
-  ${c=='trad'?`<label>Sabor<select name="sabor">${D.trad.map((s,j)=>`<option value="${j}" ${j==k?'selected':''}>${esc(s.n)}</option>`).join('')}</select></label>`:`<h3>${esc(p.n)}</h3><p>${p.d}</p>`}
+  ${c=='trad'?`<label>Sabor<select name="sabor">${D.trad.map((s,j)=>`<option value="${j}" ${j==k?'selected':''} ${acabou(s.n)?'disabled':''}>${esc(s.n)}${acabou(s.n)?' (acabou)':''}</option>`).join('')}</select></label>`:`<h3>${esc(p.n)}</h3><p>${p.d}</p>`}
   <fieldset><legend>Tamanho</legend><div id="tam"></div></fieldset>
-  ${c=='trad'?`<fieldset><legend>Adicionais (${D.gratis} grátis)</legend>${checks('ad',SALG)}<br>${checks('ad',DOCE)}</fieldset><fieldset><legend>Recheio extra (+${R(D.recheio)})</legend>${checks('re',RECH)}</fieldset>`:''}
+  ${c=='trad'?`<fieldset><legend>Adicionais (${D.gratis} grátis)</legend>${checks('ad',SALG)}<br>${checks('ad',DOCE)}</fieldset><fieldset><legend>Recheio extra (+${R(D.recheio)})</legend>${checks('re',RECH)}</fieldset>`:(p.si??/^Tudo [12] Massa/.test(p.n))?`<fieldset><legend>Acrescentar carne (+${R(D.recheio)} cada)</legend>${checks('re',RECH)}</fieldset>`:''}
   <label>Observações<textarea name="obs" maxlength="200" placeholder="Ex.: sem azeitona"></textarea></label>
   <div class="linha"><button type="button" class="sec" onclick="dlg.close()">Voltar</button><button id="ok"></button></div></form>`);
   const f=$('#f');
@@ -160,9 +248,9 @@ function montar(c,k){
   f.onsubmit=e=>{e.preventDefault();const x=dados();
     const det=[];if(x.ad.length)det.push('Adicionais: '+x.ad.join(', '));if(x.re.length)det.push('Recheio extra: '+x.re.join(', '));
     const obs=f.obs.value.trim();if(obs)det.push('Obs.: '+obs);
-    carrinho.push({nome:`Pastel ${x.s.n} (${x.t=='m'?'metade':'inteiro'})`,det,v:x.v,q:1});$('#dlg').close();barra()};
+    carrinho.push({usa:[x.s.n,...x.ad,...x.re],nome:`Pastel ${x.s.n} (${x.t=='m'?'metade':'inteiro'})`,det,v:x.v,q:1});$('#dlg').close();barra()};
 }
-function addBeb(k){const p=D.beb[k],i=carrinho.find(x=>x.nome==p.n);i?i.q++:carrinho.push({nome:p.n,det:[],v:preco('beb',p),q:1});barra()}
+function addBeb(k){const p=D.beb[k],i=carrinho.find(x=>x.nome==p.n);i?i.q++:carrinho.push({usa:[p.n],nome:p.n,det:[],v:preco('beb',p),q:1});barra()}
 
 const valor=v=>v==null?'a confirmar':R(v);
 const pend=()=>carrinho.some(i=>i.v==null);
@@ -179,26 +267,126 @@ function abrirCarrinho(){
   <div class="linha"><button type="button" class="sec" onclick="dlg.close()">Continuar</button><button>Finalizar pelo WhatsApp</button></div></form>`);
 }
 function enviar(e){
-  e.preventDefault();if(!cli.nome.trim()||!cli.end.trim()){alert('Preencha nome e endereço.');return}
+  e.preventDefault();if(!conferir())return;
+  const falta=[...new Set(carrinho.flatMap(i=>(i.usa||[]).filter(acabou)))];if(falta.length){alert('Acabou agora: '+falta.join(', ')+'. Tire do pedido para continuar.');return}
+  if(!cli.nome.trim()||!cli.end.trim()){alert('Preencha nome e endereço.');return}
   const t=['*Pedido - Império dos Pastéis*','',...carrinho.flatMap(i=>[`${i.q}x ${i.nome} - ${valor(i.v==null?null:i.v*i.q)}`,...i.det.map(d=>'   '+d)]),'',`Subtotal: ${R(sub())}`,`Entrega: ${R(D.entrega)}`,`*${pend()?'Total parcial (há itens a confirmar)':'Total'}: ${R(sub()+D.entrega)}*`,'',`Nome: ${cli.nome.trim()}`,`Endereço: ${cli.end.trim()}`,'','Aguardo a confirmação da loja.'].join('\n');
-  location.href='https://wa.me/5564999500208?text='+encodeURIComponent(t);
+  location.href='https://wa.me/'+T.zap+'?text='+encodeURIComponent(t);
 }
 
-// PAINEL: abra o site com #painel no final do endereço
-function painel(){
-  const num=(c,k,t,r,v)=>`<label>${r}<input type="number" step="0.01" min="0" value="${v??''}" onchange="edita('${c}',${k},'${t}',this.value)"></label>`;
-  const foto=(c,k)=>`<label>Foto<input type="file" accept="image/*" onchange="subirFoto('${c}',${k},this.files[0])"></label>`;
-  $('#painel').innerHTML=`<h1>Painel</h1><p>Altere, toque em <b>Baixar site atualizado</b> e publique o novo arquivo no lugar do antigo.</p>
-  <label>Taxa de entrega<input type="number" step="0.01" min="0" value="${D.entrega}" onchange="D.entrega=+this.value"></label>
-  ${[['trad','Tradicionais'],['esp','Especiais'],['beb','Bebidas']].map(([c,tit])=>`<h2>${tit}</h2>${D[c].map((p,k)=>`<fieldset><legend>${esc(p.n)}</legend>${c=='beb'?num(c,k,'p','Preço',p.p):num(c,k,'m','Metade',p.m)+num(c,k,'i','Inteiro',p.i)}${c=='esp'?`<label class="op"><input type="checkbox" ${p.ok?'checked':''} onchange="D.esp[${k}].ok=this.checked">Preço do inteiro confirmado</label>`:''}${foto(c,k)}</fieldset>`).join('')}`).join('')}
-  <p><button onclick="baixar()">Baixar site atualizado</button></p>`;
+// ÁREA DO DONO (…/#editar): entra com o Google e muda o cardápio sem publicar.
+// Quem pode gravar é decidido nas Regras do Firebase, não aqui.
+const CONFIG={apiKey:"AIzaSyCMFxVNJXxE-2j_4dVqjBlON0ynG4zpRF4",authDomain:"pastelaria-836cc.firebaseapp.com",projectId:"pastelaria-836cc",appId:"1:709727451441:web:6fd0615995fa00eeba1810"};
+let FB=null,E=null,erroDono='',ocupado=false;
+const editando=()=>location.hash=='#editar';
+const semNet=()=>({code:'unavailable'});
+const prazo=p=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(semNet()),15000))]); // sem internet o Firebase espera para sempre
+const explica=e=>({'permission-denied':'Esta conta Google não tem permissão para editar o cardápio.','unavailable':'Sem internet. Tente de novo.','auth/network-request-failed':'Sem internet. Tente de novo.','auth/operation-not-allowed':'Falta ativar o login do Google no Firebase.','auth/unauthorized-domain':'Falta autorizar este site no Firebase (Authentication, Settings, Authorized domains).','auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere os pop-ups e tente de novo.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':''})[e?.code]??'Não deu certo ('+(e?.code||'erro')+'). Tente de novo.';
+async function ligarDono(){
+  if(FB)return;
+  try{
+    const B='https://www.gstatic.com/firebasejs/13.4.0/firebase-',[a,u,f]=await prazo(Promise.all(['app.js','auth.js','firestore.js'].map(n=>import(B+n))));
+    const app=a.initializeApp(CONFIG);FB={u,f,auth:u.getAuth(app),db:f.getFirestore(app)};
+    u.onAuthStateChanged(FB.auth,async x=>{E=null;if(x)await abrirEdicao();painel()});
+  }catch(e){FB=null;erroDono='Não carregou. Confira a internet e abra a página de novo.';painel()}
 }
-function edita(c,k,t,v){D[c][k][t]=v===''?null:+v}
-function subirFoto(c,k,arq){if(!arq)return;const img=new Image();img.onload=()=>{const cv=document.createElement('canvas'),e=Math.min(1,600/img.width);cv.width=img.width*e;cv.height=img.height*e;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);D[c][k].foto=cv.toDataURL('image/jpeg',.75);alert('Foto adicionada.')};img.src=URL.createObjectURL(arq)}
-function baixar(){
-  const json=JSON.stringify(D).replace(/</g,'\\u003c');
-  const html=ORIGEM.replace(/(<script type="application\/json" id="dados">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click();
+async function entrarGoogle(){
+  erroDono='';const g=new FB.u.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});
+  try{await FB.u.signInWithPopup(FB.auth,g)}catch(e){erroDono=explica(e);painel()}
+}
+const refDono=(c,i)=>FB.f.doc(FB.db,c,i);
+async function abrirEdicao(){
+  const{f,db,auth}=FB;
+  try{
+    await prazo(f.setDoc(refDono('config','dono'),{em:Date.now()})); // só passa se as Regras aceitarem esta conta
+    const[d,pd,bd,fs]=await prazo(Promise.all([f.getDoc(refDono('config','cardapio')),f.getDoc(refDono('config','precos')),f.getDoc(refDono('config','bebidas')),f.getDocs(f.collection(db,'fotos'))]));
+    const x=d.exists()?d.data():{},pr=pd.exists()?pd.data():{},ext={...x.ext},g=pr.g;if(g&&g.em>(x.ge||0)){ext.extra=g.extra;ext.recheio=g.recheio;x.taxa=g.taxa}
+    const doSite=()=>[...D.trad.map(p=>[p,'Tradicionais']),...D.esp.map(p=>[p,'Especiais'])].map(([p,c])=>({n:p.n,c,p:p.i??0,m:p.m??null,d:p.d||''})).concat(D.beb.map(p=>({n:p.n,c:'Bebidas',p:p.p??0,m:null,d:''})));
+    E={lista:(x.lista?.length?x.lista:doSite()).map(p=>precoAtual({...p,n:nomeNovo(p.n)},pr)),ge:x.ge||0,ext:{salg:ext.salg||SALG,doce:ext.doce||DOCE,rech:ext.rech||RECH,gratis:ext.gratis??D.gratis,extra:ext.extra??D.extra,recheio:ext.recheio??D.recheio},taxa:x.taxa??D.entrega,fv:x.fv||0,fotos:Object.fromEntries(fs.docs.filter(y=>!(y.id||'').startsWith('beb_')).map(y=>y.data()).map(y=>[y.n,y.foto]))};
+    const deB=fs.docs.filter(y=>(y.id||'').startsWith('beb_')).map(y=>y.data());
+    E.beb=bd.exists()?bd.data().lista||[]:E.lista.filter(p=>p.c=='Bebidas');E.fotosB=Object.fromEntries([...E.beb.map(p=>[p.n,fotoDe(p)]),...deB.map(y=>[y.n,y.foto])]);E.textos={...T,...x.textos};
+    erroDono='';
+  }catch(e){E=null;erroDono=explica(e);if(e.code=='permission-denied')await FB.u.signOut(auth)}
+}
+const fotoDe=p=>E.fotos[p.n]||Object.entries(E.fotos).find(([n])=>nomeNovo(n)==p.n)?.[1];
+const soInt=p=>p.si??/^Tudo [12] Massa/.test(p.n),tira=p=>p.rt??/vegetariano|pizza|^tudo [12] massa/i.test(p.n);
+async function salvarDono(novo,foto){ // foto: {n, dado} (dado vazio apaga)
+  if(ocupado)return false;ocupado=true;
+  try{
+    const fotos={...(novo.fotos||E.fotos)};let fv=novo.fv||E.fv;
+    if(foto){fv=Date.now();if(foto.dado){await prazo(FB.f.setDoc(refDono('fotos',encodeURIComponent(foto.n)),{n:foto.n,foto:foto.dado}));fotos[foto.n]=foto.dado}}
+    const x={...E,...novo,fotos,fv},{lista,ext,taxa,ge,textos}=x;
+    await prazo(FB.f.setDoc(refDono('config','cardapio'),JSON.parse(JSON.stringify({lista,ext,taxa,ge,textos,fv}))));
+    for(const n of Object.keys(fotos))if(!lista.some(p=>p.n==nomeNovo(n))||(foto&&!foto.dado&&nomeNovo(n)==foto.n)){delete fotos[n];await prazo(FB.f.deleteDoc(refDono('fotos',encodeURIComponent(n))))}
+    E=x;return avisarSalvo();
+  }catch(e){ocupado=false;painel();alert('Não salvou. '+explica(e));return false}
+}
+function avisarSalvo(){
+  versao='';fvAtual=null;ocupado=false;painel();
+  const s=$('#salvo');s.hidden=false;clearTimeout(avisarSalvo.t);avisarSalvo.t=setTimeout(()=>s.hidden=true,2500);return true;
+}
+// bebidas: a equipe também muda preço no Painel, então relê a lista antes de gravar
+async function salvarBebida(antigo,novo,foto){
+  if(ocupado)return false;ocupado=true;
+  try{
+    const ref=refDono('config','bebidas'),a=await prazo(FB.f.getDoc(ref)),x=a.exists()?a.data():{},l=x.lista||E.beb,fotosB={...E.fotosB};let fv=x.fv||0;
+    const lista=!novo?l.filter(p=>p.n!=antigo):l.some(p=>p.n==antigo)?l.map(p=>p.n==antigo?novo:p):[...l,novo];
+    if(foto!=null&&novo){fv=Date.now();await prazo(FB.f.setDoc(refDono('fotos','beb_'+encodeURIComponent(novo.n)),{n:novo.n,foto}));fotosB[novo.n]=foto}
+    await prazo(FB.f.setDoc(ref,JSON.parse(JSON.stringify({lista,fv}))));
+    E={...E,beb:lista,fotosB};return avisarSalvo();
+  }catch(e){ocupado=false;painel();alert('Não salvou. '+explica(e));return false}
+}
+function salvarTextos(e){
+  e.preventDefault();const f=e.target,v=k=>f[k].value.trim();let zap=v('zap').replace(/\D/g,'');if(zap.length==10||zap.length==11)zap='55'+zap;
+  if(!/^55\d{10,11}$/.test(zap))return alert('Confira o WhatsApp: precisa do DDD e do número.');
+  const insta=v('insta').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[@/?].*$|^@/g,m=>m=='@'?'':m[0]=='@'?m.slice(1):'');
+  if(!/^[\w.]{1,30}$/.test(insta))return alert('Confira o Instagram. Coloque só o nome, sem espaço.');
+  salvarDono({textos:{frase:v('frase'),balcao:v('balcao'),zap,insta}}).then(ok=>ok&&aplicarTextos(E.textos));
+}
+function painel(){
+  if(!editando())return;const el=$('#painel'),y=scrollY;
+  const topo='<h1>Editar cardápio</h1>',volta='<p><button class="sec" onclick="location.hash=\'\'">Voltar ao cardápio</button></p>';
+  if(!E){el.innerHTML=topo+(erroDono?`<p class="erro">${esc(erroDono)}</p>`:'')+(FB?`<p>Só a conta Google do dono consegue entrar aqui.</p><button class="google" onclick="entrarGoogle()">Entrar com Google</button>`:erroDono?'':'<p>Carregando…</p>')+volta;return}
+  const num=(k,t,v)=>`<label>${t}<input type="number" inputmode="decimal" min="0" step="${k=='gratis'?1:.01}" value="${v}" onchange="numDono('${k}',this.value)"></label>`;
+  const nomes={salg:'Adicionais salgados',doce:'Adicionais doces',rech:'Recheio extra / carnes'},cats=[...new Set(['Tradicionais','Especiais',...E.lista.map(p=>p.c)])].filter(c=>c!='Bebidas');
+  el.innerHTML=topo+`<p>Cada mudança é salva na hora. Os clientes veem em cerca de 1 minuto.</p>
+  <h2>Ingredientes</h2>${Object.keys(nomes).map(g=>`<div class="caixa"><b>${nomes[g]}</b><div class="chips">${E.ext[g].map((n,k)=>`<span>${esc(n)}<button aria-label="Tirar ${esc(n)}" onclick="tirarIngr('${g}',${k},this)">✕</button></span>`).join('')||'Nenhum'}</div><form class="novoi" onsubmit="porIngr(event,'${g}')"><input name="n" required maxlength="40" placeholder="Novo ingrediente" aria-label="Novo em ${nomes[g]}"><button>Adicionar</button></form></div>`).join('')}
+  <h2>Preços gerais</h2><div class="caixa precos">${num('gratis','Adicionais grátis',E.ext.gratis)}${num('extra','Cada adicional a mais (R$)',E.ext.extra)}${num('recheio','Cada recheio extra (R$)',E.ext.recheio)}${num('taxa','Taxa de entrega (R$)',E.taxa)}</div>
+  <h2>Produtos</h2><button onclick="editarProd(-1)">+ Novo pastel</button>${cats.map(c=>`<div class="caixa"><b>${esc(c)}</b>${E.lista.map((p,k)=>p.c==c?`<div class="linha pr">${fotoDe(p)?`<img src="${esc(fotoDe(p))}" alt="">`:''}<span>${esc(p.n)}<small>${c!='Bebidas'&&!soInt(p)?'Metade '+R(p.m??p.p/2)+' · Inteiro ':''}${R(p.p)}</small></span><button class="sec" onclick="editarProd(${k})">Editar</button></div>`:'').join('')||'<p>Nenhum produto.</p>'}</div>`).join('')}
+  <div class="caixa"><b>🥤 Bebidas</b><p><button onclick="editarProd(-1,true)">+ Nova bebida</button></p>${E.beb.map((p,k)=>`<div class="linha pr">${E.fotosB[p.n]?`<img src="${esc(E.fotosB[p.n])}" alt="">`:''}<span>${esc(p.n)}<small>${R(p.p)}</small></span><button class="sec" onclick="editarProd(${k},true)">Editar</button></div>`).join('')}</div>
+  <h2>Textos e contatos</h2><form class="caixa" onsubmit="salvarTextos(event)"><label>Frase do topo<input name="frase" required maxlength="80" value="${esc(E.textos.frase)}"></label><label>Recheios à vontade no balcão (vazio = não mostra)<textarea name="balcao" maxlength="300">${esc(E.textos.balcao)}</textarea></label><label>WhatsApp que recebe os pedidos<input name="zap" inputmode="tel" required value="${esc(E.textos.zap)}"></label><label>Instagram<input name="insta" required value="${esc(E.textos.insta)}"></label><button>Salvar textos</button></form>
+  ${volta}<p><button class="sec" onclick="FB.u.signOut(FB.auth)">Sair da conta Google</button></p>`;
+  scrollTo(0,y);
+}
+function numDono(k,t){const v=Number(t);if(t===''||!(v>=0))return painel();salvarDono(k=='taxa'?{taxa:v,ge:Date.now()}:{...(k=='gratis'?{}:{ge:Date.now()}),ext:{...E.ext,[k]:k=='gratis'?Math.round(v):v}})}
+function porIngr(e,g){e.preventDefault();const n=e.target.n.value.trim().replace(/\s+/g,' ');if(!n)return;
+  if((g=='rech'?E.ext.rech:[...E.ext.salg,...E.ext.doce]).some(x=>x.toLowerCase()==n.toLowerCase()))return alert(n+' já está na lista.');
+  salvarDono({ext:{...E.ext,[g]:[...E.ext[g],n]}})}
+function tirarIngr(g,k,b){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tirar?';return}salvarDono({ext:{...E.ext,[g]:E.ext[g].filter((_,j)=>j!=k)}})}
+function editarProd(k,beb){
+  const p=(beb?E.beb:E.lista)[k]||{n:'',c:beb?'Bebidas':'Tradicionais',p:'',m:null,d:''},tem=k>=0&&(beb?E.fotosB[p.n]:fotoDe(p));let foto=null,lendo=null;
+  abrir(`<form id="ep"><h2>${k<0?(beb?'Nova bebida':'Novo pastel'):esc(p.n)}</h2><label>Nome<input name="n" required maxlength="60" value="${esc(p.n)}"></label>
+  <label ${beb?'hidden':''}>Categoria<select name="c">${beb?'<option>Bebidas</option>':[...new Set(['Tradicionais','Especiais',...E.lista.map(x=>x.c)])].filter(c=>c!='Bebidas').map(c=>`<option ${c==p.c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+  <label><span id="rp"></span><input name="p" type="number" inputmode="decimal" min="0.01" step="0.01" required value="${p.p}"></label>
+  <div id="sopastel"><label id="lm">Preço da metade (vazio = metade do inteiro)<input name="m" type="number" inputmode="decimal" min="0" step="0.01" value="${p.m??''}"></label>
+  <label class="op"><input type="checkbox" name="si" ${soInt(p)?'checked':''}>Só vende inteiro, com opção de carne extra</label><label class="op"><input type="checkbox" name="rt" ${tira(p)?'checked':''}>Atendente pode marcar "Sem ingrediente"</label></div>
+  <label ${beb?'hidden':''}>Descrição (ingredientes, separados por vírgula)<textarea name="d" maxlength="300">${esc(p.d||'')}</textarea></label>
+  <label>Foto<input type="file" name="foto" accept="image/*"></label>${tem?'<label class="op"><input type="checkbox" name="sem">Tirar a foto atual</label>':''}
+  <div class="linha"><button type="button" class="sec" onclick="dlg.close()">Voltar</button>${k>=0?'<button type="button" class="sec" id="del">Excluir</button>':''}<button id="sv">Salvar</button></div></form>`);
+  const e=$('#ep'),ve=()=>{const b=e.c.value=='Bebidas';$('#sopastel').hidden=b;$('#lm').hidden=e.si.checked;$('#rp').textContent=b?'Preço (R$)':'Preço do inteiro (R$)'};ve();e.c.onchange=e.si.onchange=ve;
+  e.foto.onchange=()=>{const a=e.foto.files[0];foto=null;lendo=a?new Promise(ok=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,500/i.width);c.width=i.width*s;c.height=i.height*s;const x=c.getContext('2d');x.fillStyle='#4a0406';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);foto=c.toDataURL('image/jpeg',.75);ok(true)};i.onerror=()=>ok(false);i.src=URL.createObjectURL(a)}):null};
+  if(k>=0)$('#del').onclick=async v=>{const b=v.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para excluir';return}if(beb?await salvarBebida(p.n,null):await salvarDono({lista:E.lista.filter((_,j)=>j!=k)},tem?{n:p.n,dado:''}:null))dlg.close()};
+  e.onsubmit=async v=>{v.preventDefault();const n=e.n.value.trim().replace(/\s+/g,' '),b=e.c.value=='Bebidas';
+    if(!n)return;if([...E.lista.filter(x=>x.c!='Bebidas'),...E.beb].some(x=>x!==p&&x.n.toLowerCase()==n.toLowerCase()))return alert('Já existe um produto com esse nome.');
+    $('#sv').disabled=true;if(lendo&&!await lendo){$('#sv').disabled=false;return alert('Não consegui abrir essa foto. Tente outra.')}
+    if(beb){
+      const f=foto||(tem&&e.sem.checked?'':tem&&n!=p.n?tem:null);
+      if(await salvarBebida(p.n,{n,c:'Bebidas',p:+e.p.value,m:null},f))dlg.close();else $('#sv').disabled=false;return}
+    const novo={...p,n,c:e.c.value,p:+e.p.value,m:b||e.si.checked||e.m.value===''?null:+e.m.value,d:e.d.value.trim(),si:!b&&e.si.checked,rt:!b&&e.rt.checked};
+    if(k<0||novo.p!==p.p||(novo.m??null)!==(p.m??null)||n!=p.n)novo.pe=Date.now();
+    const dado=foto||(tem&&!e.sem.checked&&n!=p.n?tem:null); // mudou o nome: leva a foto junto
+    const ok=await salvarDono({lista:k<0?[...E.lista,novo]:E.lista.map((x,j)=>j==k?novo:x)},dado?{n,dado}:tem&&e.sem.checked?{n,dado:''}:null);
+    if(ok)dlg.close();else $('#sv').disabled=false};
 }
 const dlg=$('#dlg');
 // inclinação 3D dos cards (mouse)
@@ -207,8 +395,9 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
     const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
     c.style.transform=`perspective(900px) rotateX(${-y*8}deg) rotateY(${x*8}deg)`})});
 }
-function rota(){const adm=location.hash=='#painel';document.body.classList.toggle('admin',adm);adm?painel():cards()}
+function rota(){const adm=editando();document.body.classList.toggle('admin',adm);if(adm){painel();ligarDono()}else{if(dlg.open)dlg.close();cards();buscarCardapio()}conferir()}
 addEventListener('hashchange',rota);rota();barra();
+buscarLoja();setInterval(()=>{if(document.hidden)return;conferir();buscarLoja();buscarCardapio()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){conferir();buscarLoja();buscarCardapio()}});
 </script>
 </body>
 </html>
